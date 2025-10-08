@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+
+kind: Application
+metadata:
+  name: arc-test-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mtanida/arc-test-app
+    targetRevision: HEAD
+    path: overlay/local
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
