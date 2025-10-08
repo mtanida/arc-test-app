@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+helmGlobals:
+  chartHome: .
+
+helmCharts:
+  - name: gha-runner-scale-set-controller
+    releaseName: arc-controller
+    includeCRDs: true
+  - name: gha-runner-scale-set
+    releaseName: arc-runner-set
+    valuesFile: values.yaml

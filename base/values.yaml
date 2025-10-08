@@ -1,0 +1,13 @@
+githubConfigUrl: "https://github.com/your-org/your-repo"
+
+githubConfigSecret:
+  github_token: "placeholder-token"
+
+controllerServiceAccount:
+  name: "arc-gha-runner-scale-set-controller"
+  namespace: "arc-systems"
+#    spec:
+#      containers:
+#        - name: runner
+#          image: ghcr.io/actions/actions-runner:latest
+#          command: ["/home/runner/run.sh"]
